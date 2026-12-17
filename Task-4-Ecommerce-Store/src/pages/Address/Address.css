@@ -1,0 +1,37 @@
+.address-page{
+  min-height:100vh;
+  background:#f5f7fb;
+  padding:40px 20px;
+}
+
+.address-container{
+  max-width:900px;
+  margin:auto;
+  background:#fff;
+  border-radius:18px;
+  padding:40px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.address-container h1{
+  font-size:32px;
+  color:#222;
+  margin-bottom:15px;
+}
+
+.address-container p{
+  color:#666;
+  font-size:16px;
+}
+
+@media(max-width:768px){
+
+  .address-container{
+    padding:25px;
+  }
+
+  .address-container h1{
+    font-size:26px;
+  }
+
+}

@@ -1,0 +1,637 @@
+/* ================================
+   ORDER TRACKING PAGE
+================================ */
+
+.tracking-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  animation: trackingPageFade 0.7s ease;
+}
+
+/* ================================
+   TRACKING CARD
+================================ */
+
+.tracking-card {
+  width: 100%;
+  max-width: 800px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  animation: cardAppear 0.7s ease;
+}
+
+/* ================================
+   TITLE
+================================ */
+
+.tracking-card h1 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #111827;
+  animation: titleAppear 0.8s ease;
+}
+
+.tracking-description {
+  text-align: center;
+  color: #6b7280;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  animation: descriptionAppear 0.9s ease;
+}
+
+/* ================================
+   TIMELINE
+================================ */
+
+.tracking-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ================================
+   TRACKING STEP
+================================ */
+
+.tracking-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  min-height: 90px;
+  animation: stepAppear 0.6s ease both;
+}
+
+/* Each step appears one after another */
+
+.tracking-step:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.tracking-step:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.tracking-step:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.tracking-step:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.tracking-step:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.tracking-step:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.tracking-step:nth-child(7) {
+  animation-delay: 0.7s;
+}
+
+/* ================================
+   CIRCLE
+================================ */
+
+.circle {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+
+  border-radius: 50%;
+
+  background: #d1d5db;
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+  font-size: 20px;
+
+  flex-shrink: 0;
+
+  z-index: 2;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+  transition:
+    background 0.4s ease,
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* ================================
+   ICON
+================================ */
+
+.step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease;
+}
+
+/* ================================
+   COMPLETED CIRCLE
+================================ */
+
+.circle.active {
+  background: #22c55e;
+
+  box-shadow:
+    0 6px 18px rgba(34, 197, 94, 0.35);
+
+  animation: completedCircle 0.5s ease;
+}
+
+/* ================================
+   CURRENT ACTIVE STEP
+================================ */
+
+.tracking-step.active .circle {
+  background: #2563eb;
+
+  box-shadow:
+    0 0 0 0 rgba(37, 99, 235, 0.5),
+    0 8px 25px rgba(37, 99, 235, 0.35);
+
+  animation: activePulse 1.8s infinite;
+}
+
+.tracking-step.active .step-icon {
+  transform: scale(1.15);
+}
+
+/* ================================
+   HOVER EFFECT
+================================ */
+
+.tracking-step:hover .circle {
+  transform: scale(1.08);
+}
+
+.tracking-step:hover .step-icon {
+  transform: scale(1.15);
+}
+
+/* ================================
+   CONNECTING LINE
+================================ */
+
+.tracking-line {
+  position: absolute;
+
+  left: 24px;
+  top: 50px;
+
+  width: 3px;
+  height: 40px;
+
+  background: #d1d5db;
+
+  z-index: 1;
+
+  overflow: hidden;
+}
+
+/* Completed line */
+
+.tracking-line.completed {
+  background: #22c55e;
+}
+
+.tracking-line.completed::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: #16a34a;
+
+  transform: translateY(-100%);
+
+  animation: lineFill 0.8s ease forwards;
+}
+
+/* ================================
+   STEP CONTENT
+================================ */
+
+.step-content {
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #e5e7eb;
+
+  width: 100%;
+}
+
+.step-content h3 {
+  margin: 0 0 5px;
+
+  color: #111827;
+
+  font-size: 18px;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.step-content p {
+  margin: 4px 0;
+
+  text-align: left;
+
+  color: #6b7280;
+
+  font-size: 14px;
+}
+
+.step-content span {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #9ca3af;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+/* Completed text */
+
+.tracking-step.completed .step-content h3 {
+  color: #16a34a;
+}
+
+/* Active text */
+
+.tracking-step.active .step-content h3 {
+  color: #2563eb;
+
+  transform: translateX(4px);
+}
+
+.tracking-step.active .step-content p {
+  color: #2563eb;
+
+  font-weight: 600;
+}
+
+/* ================================
+   BACK BUTTON
+================================ */
+
+.back-orders-link {
+  display: block;
+
+  text-decoration: none;
+}
+
+.back-orders-btn {
+  margin-top: 35px;
+
+  width: 100%;
+
+  padding: 15px;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  border: none;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.back-orders-btn:hover {
+  background: #1d4ed8;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 25px rgba(37, 99, 235, 0.3);
+}
+
+.back-orders-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ================================
+   PAGE ANIMATION
+================================ */
+
+@keyframes trackingPageFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes titleAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes descriptionAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stepAppear {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ================================
+   ACTIVE STEP PULSE
+================================ */
+
+@keyframes activePulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(37, 99, 235, 0.45),
+      0 8px 25px rgba(37, 99, 235, 0.25);
+  }
+
+  70% {
+    box-shadow:
+      0 0 0 12px rgba(37, 99, 235, 0),
+      0 8px 25px rgba(37, 99, 235, 0.25);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(37, 99, 235, 0),
+      0 8px 25px rgba(37, 99, 235, 0.25);
+  }
+}
+
+/* ================================
+   COMPLETED CIRCLE ANIMATION
+================================ */
+
+@keyframes completedCircle {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================================
+   LINE ANIMATION
+================================ */
+
+@keyframes lineFill {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ================================
+   DARK MODE
+================================ */
+
+body.dark .tracking-page {
+  background: #111827;
+}
+
+body.dark .tracking-card {
+  background: #1f2937;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+body.dark .tracking-card h1 {
+  color: #ffffff;
+}
+
+body.dark .tracking-description {
+  color: #d1d5db;
+}
+
+body.dark .step-content {
+  border-bottom-color: #374151;
+}
+
+body.dark .step-content h3 {
+  color: #ffffff;
+}
+
+body.dark .step-content p {
+  color: #d1d5db;
+}
+
+body.dark .step-content span {
+  color: #9ca3af;
+}
+
+body.dark .circle {
+  background: #4b5563;
+}
+
+body.dark .tracking-line {
+  background: #4b5563;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .tracking-page {
+    padding: 30px 15px;
+  }
+
+  .tracking-card {
+    padding: 25px 20px;
+
+    border-radius: 16px;
+  }
+
+  .tracking-card h1 {
+    font-size: 28px;
+  }
+
+  .tracking-description {
+    font-size: 14px;
+
+    margin-bottom: 30px;
+  }
+
+  .tracking-step {
+    gap: 14px;
+
+    min-height: 90px;
+  }
+
+  .circle {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    font-size: 17px;
+  }
+
+  .step-icon {
+    font-size: 19px;
+  }
+
+  .tracking-line {
+    left: 19px;
+    top: 42px;
+    height: 48px;
+  }
+
+  .step-content h3 {
+    font-size: 16px;
+  }
+
+  .step-content p {
+    font-size: 13px;
+  }
+
+  .step-content span {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tracking-page {
+    padding: 20px 10px;
+  }
+
+  .tracking-card {
+    padding: 22px 15px;
+  }
+
+  .tracking-card h1 {
+    font-size: 24px;
+  }
+
+  .tracking-step {
+    gap: 12px;
+  }
+
+  .circle {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .step-icon {
+    font-size: 17px;
+  }
+
+  .tracking-line {
+    left: 17px;
+    top: 38px;
+    height: 52px;
+  }
+
+  .step-content {
+    padding-bottom: 18px;
+  }
+}
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .tracking-page,
+  .tracking-card,
+  .tracking-card h1,
+  .tracking-description,
+  .tracking-step,
+  .circle,
+  .tracking-step.active .circle,
+  .tracking-line.completed::after {
+    animation: none;
+    transition: none;
+  }
+}

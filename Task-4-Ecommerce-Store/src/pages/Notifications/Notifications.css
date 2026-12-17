@@ -1,0 +1,23 @@
+.notifications-page{
+  min-height:100vh;
+  background:#f5f7fb;
+  padding:40px 20px;
+}
+
+.notifications-container{
+  max-width:900px;
+  margin:auto;
+  background:#fff;
+  padding:40px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.notifications-container h1{
+  font-size:32px;
+  margin-bottom:15px;
+}
+
+.notifications-container p{
+  color:#666;
+}

@@ -1,0 +1,819 @@
+/* =========================================================
+   ORDER SUCCESS PAGE
+========================================================= */
+
+.order-success-page {
+  min-height: 100vh;
+  width: 100%;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(37, 99, 235, 0.10),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(16, 185, 129, 0.10),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #eef5ff 0%,
+      #f8fbff 50%,
+      #f0fdf4 100%
+    );
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 70px 25px;
+
+  box-sizing: border-box;
+
+  animation: successPageEnter 0.7s ease both;
+}
+
+/* =========================================================
+   SUCCESS CARD
+========================================================= */
+
+.success-card {
+  width: 100%;
+  max-width: 920px;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  border: 1px solid rgba(229, 231, 235, 0.9);
+
+  border-radius: 30px;
+
+  padding: 55px;
+
+  text-align: center;
+
+  box-shadow:
+    0 25px 70px rgba(15, 23, 42, 0.10),
+    0 8px 25px rgba(15, 23, 42, 0.05);
+
+  box-sizing: border-box;
+
+  animation: successCardEnter 0.75s cubic-bezier(.22, 1, .36, 1) both;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.success-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 35px 90px rgba(15, 23, 42, 0.13),
+    0 12px 30px rgba(37, 99, 235, 0.06);
+}
+
+/* =========================================================
+   SUCCESS ICON
+========================================================= */
+
+.success-icon {
+  width: 125px;
+  height: 125px;
+
+  margin: 0 auto 28px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle,
+      #f0fdf4 0%,
+      #dcfce7 65%,
+      #bbf7d0 100%
+    );
+
+  border: 8px solid rgba(34, 197, 94, 0.08);
+
+  font-size: 60px;
+
+  box-shadow:
+    0 0 0 12px rgba(34, 197, 94, 0.05),
+    0 0 45px rgba(34, 197, 94, 0.25);
+
+  animation:
+    successIconPop 0.8s cubic-bezier(.17, .89, .32, 1.49) both,
+    successIconFloat 3s ease-in-out 1s infinite;
+}
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.success-card h1 {
+  margin: 0 0 15px;
+
+  color: #111827;
+
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 800;
+
+  letter-spacing: -0.8px;
+
+  animation: successTextEnter 0.7s ease 0.2s both;
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.success-card > p {
+  max-width: 680px;
+
+  margin: 0 auto 45px;
+
+  color: #6b7280;
+
+  font-size: 17px;
+  line-height: 1.8;
+
+  animation: successTextEnter 0.7s ease 0.3s both;
+}
+
+/* =========================================================
+   ORDER DETAILS
+========================================================= */
+
+.order-details {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+
+  margin: 0 0 42px;
+
+  text-align: left;
+}
+
+/* =========================================================
+   DETAIL BOX
+========================================================= */
+
+.detail-box {
+  position: relative;
+
+  min-height: 105px;
+
+  padding: 20px 20px 18px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e8edf4;
+
+  border-radius: 17px;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+
+  animation: detailBoxEnter 0.55s ease both;
+}
+
+.detail-box:nth-child(1) {
+  animation-delay: 0.35s;
+}
+
+.detail-box:nth-child(2) {
+  animation-delay: 0.42s;
+}
+
+.detail-box:nth-child(3) {
+  animation-delay: 0.49s;
+}
+
+.detail-box:nth-child(4) {
+  animation-delay: 0.56s;
+}
+
+.detail-box:nth-child(5) {
+  animation-delay: 0.63s;
+}
+
+.detail-box:nth-child(6) {
+  animation-delay: 0.70s;
+}
+
+.detail-box::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 0;
+  height: 3px;
+
+  background: #2563eb;
+
+  transition: width 0.35s ease;
+}
+
+.detail-box:hover {
+  transform: translateY(-5px);
+
+  background: #ffffff;
+
+  border-color: #dbeafe;
+
+  box-shadow:
+    0 14px 32px rgba(37, 99, 235, 0.10);
+}
+
+.detail-box:hover::after {
+  width: 100%;
+}
+
+/* =========================================================
+   DETAIL BOX COLORS
+========================================================= */
+
+.detail-box:nth-child(1)::after {
+  background: #2563eb;
+}
+
+.detail-box:nth-child(2)::after {
+  background: #8b5cf6;
+}
+
+.detail-box:nth-child(3)::after {
+  background: #f59e0b;
+}
+
+.detail-box:nth-child(4)::after {
+  background: #22c55e;
+}
+
+.detail-box:nth-child(5)::after {
+  background: #06b6d4;
+}
+
+.detail-box:nth-child(6)::after {
+  background: #ec4899;
+}
+
+/* =========================================================
+   DETAIL TEXT
+========================================================= */
+
+.detail-box span {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #6b7280;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.35px;
+}
+
+.detail-box strong {
+  display: block;
+
+  color: #111827;
+
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+/* =========================================================
+   BUTTON AREA
+========================================================= */
+
+.success-buttons {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: stretch;
+
+  gap: 14px;
+
+  flex-wrap: wrap;
+
+  margin-top: 5px;
+}
+
+/* =========================================================
+   ALL BUTTONS
+========================================================= */
+
+.track-btn,
+.orders-btn,
+.print-btn,
+.continue-btn {
+  min-width: 190px;
+  min-height: 52px;
+
+  padding: 14px 22px;
+
+  border: none;
+
+  border-radius: 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  font-family: inherit;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  box-sizing: border-box;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+/* =========================================================
+   TRACK ORDER
+========================================================= */
+
+.track-btn {
+  background: #111827;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 7px 18px rgba(17, 24, 39, 0.18);
+}
+
+.track-btn:hover {
+  background: #030712;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 25px rgba(17, 24, 39, 0.25);
+}
+
+/* =========================================================
+   VIEW ORDERS
+========================================================= */
+
+.orders-btn {
+  background: #10b981;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 7px 18px rgba(16, 185, 129, 0.18);
+}
+
+.orders-btn:hover {
+  background: #059669;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 25px rgba(16, 185, 129, 0.25);
+}
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+.print-btn {
+  background: #f59e0b;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 7px 18px rgba(245, 158, 11, 0.18);
+}
+
+.print-btn:hover {
+  background: #d97706;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 25px rgba(245, 158, 11, 0.25);
+}
+
+/* =========================================================
+   CONTINUE SHOPPING
+========================================================= */
+
+.continue-btn {
+  background: #2563eb;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 7px 18px rgba(37, 99, 235, 0.20);
+}
+
+.continue-btn:hover {
+  background: #1d4ed8;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 28px rgba(37, 99, 235, 0.28);
+}
+
+/* =========================================================
+   BUTTON PRESS
+========================================================= */
+
+.track-btn:active,
+.orders-btn:active,
+.print-btn:active,
+.continue-btn:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   LINK RESET
+========================================================= */
+
+.success-buttons a {
+  display: flex;
+
+  text-decoration: none;
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body.dark .order-success-page {
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(37, 99, 235, 0.15),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(16, 185, 129, 0.10),
+      transparent 35%
+    ),
+    #111827;
+}
+
+body.dark .success-card {
+  background: #1f2937;
+
+  border-color: #374151;
+
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.30);
+}
+
+body.dark .success-card h1 {
+  color: #f9fafb;
+}
+
+body.dark .success-card > p {
+  color: #d1d5db;
+}
+
+body.dark .detail-box {
+  background: #111827;
+
+  border-color: #374151;
+}
+
+body.dark .detail-box:hover {
+  background: #172033;
+
+  border-color: #4b5563;
+}
+
+body.dark .detail-box span {
+  color: #9ca3af;
+}
+
+body.dark .detail-box strong {
+  color: #f9fafb;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .order-success-page {
+    padding: 50px 20px;
+  }
+
+  .success-card {
+    max-width: 800px;
+
+    padding: 45px 35px;
+  }
+
+  .order-details {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .success-card h1 {
+    font-size: 34px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+  .order-success-page {
+    min-height: 100vh;
+
+    padding: 30px 15px;
+
+    align-items: flex-start;
+  }
+
+  .success-card {
+    margin-top: 15px;
+
+    padding: 35px 20px;
+
+    border-radius: 22px;
+  }
+
+  .success-icon {
+    width: 95px;
+    height: 95px;
+
+    font-size: 45px;
+
+    border-width: 6px;
+  }
+
+  .success-card h1 {
+    font-size: 28px;
+
+    letter-spacing: -0.4px;
+  }
+
+  .success-card > p {
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    margin-bottom: 32px;
+  }
+
+  .order-details {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+
+    margin-bottom: 30px;
+  }
+
+  .detail-box {
+    min-height: auto;
+
+    padding: 17px;
+  }
+
+  .detail-box strong {
+    font-size: 18px;
+  }
+
+  .success-buttons {
+    flex-direction: column;
+
+    gap: 11px;
+  }
+
+  .success-buttons a {
+    width: 100%;
+  }
+
+  .track-btn,
+  .orders-btn,
+  .print-btn,
+  .continue-btn {
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 50px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .order-success-page {
+    padding: 20px 10px;
+  }
+
+  .success-card {
+    padding: 28px 15px;
+
+    border-radius: 19px;
+  }
+
+  .success-card h1 {
+    font-size: 25px;
+  }
+
+  .success-card > p {
+    font-size: 14px;
+  }
+
+  .detail-box span {
+    font-size: 12px;
+  }
+
+  .detail-box strong {
+    font-size: 17px;
+  }
+}
+
+/* =========================================================
+   PAGE ANIMATIONS
+========================================================= */
+
+@keyframes successPageEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes successCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes successIconPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-15deg);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.12) rotate(4deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes successIconFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes successTextEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes detailBoxEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .order-success-page,
+  .success-card,
+  .success-icon,
+  .success-card h1,
+  .success-card > p,
+  .detail-box {
+    animation: none;
+  }
+
+  .success-card,
+  .detail-box,
+  .track-btn,
+  .orders-btn,
+  .print-btn,
+  .continue-btn {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+  .order-success-page {
+    min-height: auto;
+
+    padding: 20px;
+
+    background: #ffffff;
+  }
+
+  .success-card {
+    max-width: 100%;
+
+    padding: 25px;
+
+    border: 1px solid #ddd;
+
+    box-shadow: none;
+
+    animation: none;
+  }
+
+  .success-buttons {
+    display: none;
+  }
+
+  .success-icon {
+    animation: none;
+
+    box-shadow: none;
+  }
+
+  .detail-box {
+    animation: none;
+
+    box-shadow: none;
+  }
+}

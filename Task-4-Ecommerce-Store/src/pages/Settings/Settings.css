@@ -1,0 +1,13 @@
+.settings-page{
+  min-height:100vh;
+  padding:40px;
+  background:#f5f7fb;
+}
+
+.settings-container{
+  max-width:900px;
+  margin:auto;
+  background:#fff;
+  padding:40px;
+  border-radius:20px;
+}
