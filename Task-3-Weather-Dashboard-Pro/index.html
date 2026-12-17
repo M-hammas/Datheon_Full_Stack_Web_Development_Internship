@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Dashboard Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>Weather Dashboard Pro</h1>
+
+<button id="themeBtn">
+<i class="fa-solid fa-moon"></i>
+</button>
+
+</header>
+
+<div class="search-box">
+
+<input
+type="text"
+id="cityInput"
+placeholder="Search city...">
+
+<button id="searchBtn">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+</button>
+
+<ul id="suggestions"></ul>
+
+</div>
+
+<div class="location">
+
+<button id="locationBtn">
+
+<i class="fa-solid fa-location-crosshairs"></i>
+
+Current Location
+
+</button>
+
+</div>
+
+<div class="weather-card">
+
+<h2 id="cityName">
+
+City Name
+
+</h2>
+
+<p id="dateTime">
+
+Monday, 20 July
+
+</p>
+
+<img
+id="weatherIcon"
+src=""
+alt="Weather Icon">
+
+<h1 id="temperature">
+
+--°C
+
+</h1>
+
+<p id="description">
+
+Weather Description
+
+</p>
+
+<div class="details">
+
+<div class="box">
+
+<i class="fa-solid fa-temperature-half"></i>
+
+<h3 id="feelsLike">
+
+--
+
+</h3>
+
+<p>Feels Like</p>
+
+</div>
+
+<div class="box">
+
+<i class="fa-solid fa-droplet"></i>
+
+<h3 id="humidity">
+
+--
+
+</h3>
+
+<p>Humidity</p>
+
+</div>
+
+<div class="box">
+
+<i class="fa-solid fa-wind"></i>
+
+<h3 id="wind">
+
+--
+
+</h3>
+
+<p>Wind</p>
+
+</div>
+
+<div class="box">
+
+<i class="fa-solid fa-gauge-high"></i>
+
+<h3 id="pressure">
+
+--
+
+</h3>
+
+<p>Pressure</p>
+
+</div>
+
+<div class="box">
+
+<i class="fa-solid fa-eye"></i>
+
+<h3 id="visibility">
+
+--
+
+</h3>
+
+<p>Visibility</p>
+
+</div>
+
+<div class="box">
+
+<i class="fa-solid fa-cloud"></i>
+
+<h3 id="clouds">
+
+--
+
+</h3>
+
+<p>Clouds</p>
+
+</div>
+
+</div>
+
+<div class="sun">
+
+<div>
+
+🌅
+
+<p id="sunrise">
+
+--:--
+
+</p>
+
+</div>
+
+<div>
+
+🌇
+
+<p id="sunset">
+
+--:--
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<section class="forecast">
+
+<h2>
+
+5-Day Forecast
+
+</h2>
+
+<div id="forecastCards">
+
+</div>
+
+</section>
+
+<footer>
+<p>Designed & Developed by Hammas</p>
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
